@@ -10,9 +10,9 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
 import pe.nom.charlygastelo.app.customerservice.application.usecase.*;
 import pe.nom.charlygastelo.app.customerservice.domain.model.Customer;
-import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto.CustomerCreateRequest;
-import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto.CustomerResponse;
-import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto.CustomerUpdateRequest;
+import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto.request.CustomerCreateRequest;
+import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto.request.CustomerUpdateRequest;
+import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto.response.CustomerResponse;
 import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.mapper.RestMapper;
 
 @RestController
@@ -28,14 +28,10 @@ public class CustomerController {
     private final DeleteCustomerUseCase deleteCustomerUseCase;
     private final RestMapper restMapper;
 
-    @PostMapping
-    public Single<ResponseEntity<CustomerResponse>> create(@RequestBody CustomerCreateRequest request) {
-        Customer customer = restMapper.toDomain(request);
-
-        return createCustomerUseCase.execute(customer)
-                .map(saved -> ResponseEntity
-                        .status(HttpStatus.CREATED)
-                        .body(restMapper.toResponse(saved)));
+    @GetMapping
+    public Flowable<CustomerResponse> list() {
+        return listCustomersUseCase.all()
+                .map(restMapper::toResponse);
     }
 
     @GetMapping("/{id}")
@@ -53,10 +49,16 @@ public class CustomerController {
                 .defaultIfEmpty(ResponseEntity.notFound().build());
     }
 
-    @GetMapping
-    public Flowable<CustomerResponse> list() {
-        return listCustomersUseCase.all()
-                .map(restMapper::toResponse);
+
+
+    @PostMapping
+    public Single<ResponseEntity<CustomerResponse>> create(@RequestBody CustomerCreateRequest request) {
+        Customer customer = restMapper.toDomain(request);
+
+        return createCustomerUseCase.execute(customer)
+                .map(saved -> ResponseEntity
+                        .status(HttpStatus.CREATED)
+                        .body(restMapper.toResponse(saved)));
     }
 
     @PutMapping("/{id}")

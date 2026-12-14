@@ -16,7 +16,6 @@ import lombok.extern.slf4j.Slf4j;
 import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.out.client.AuthClientAdapter;
 import reactor.core.publisher.Mono;
 
-
 @Slf4j
 @RequiredArgsConstructor
 @Component("jwtValidationFilter")

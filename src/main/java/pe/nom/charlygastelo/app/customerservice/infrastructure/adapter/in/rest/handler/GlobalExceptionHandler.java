@@ -12,7 +12,7 @@ import pe.nom.charlygastelo.app.customerservice.domain.exception.InvalidCustomer
 import pe.nom.charlygastelo.app.customerservice.domain.exception.InvalidDocumentTypeException;
 import pe.nom.charlygastelo.app.customerservice.domain.exception.ServiceUnavailableException;
 import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.event.exception.CustomerEventProducerException;
-import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto.ErrorResponse;
+import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto.response.ErrorResponse;
 import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.out.cache.exception.CustomerCacheException;
 import pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.out.persistence.exception.CustomerRepositoryException;
 

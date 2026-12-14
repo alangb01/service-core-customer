@@ -1,7 +1,6 @@
-package pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto;
+package pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto.request;
 
-public record CustomerResponse(
-        String id,
+public record CustomerUpdateRequest(
         String customerType,
         String documentType,
         String documentNumber,

@@ -20,8 +20,8 @@ public class SecurityConfig {
     private final JwtValidationFilter jwtAuthenticationFilter;
 
     @Bean
-    public SecurityWebFilterChain filterChain(ServerHttpSecurity http) {
-        log.debug(" FILTER ");
+    public SecurityWebFilterChain apiChain(ServerHttpSecurity http) {
+        log.debug(" FILTER API");
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .httpBasic(ServerHttpSecurity.HttpBasicSpec::disable)

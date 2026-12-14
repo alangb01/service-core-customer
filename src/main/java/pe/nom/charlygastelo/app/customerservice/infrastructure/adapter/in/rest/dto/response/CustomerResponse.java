@@ -1,10 +1,11 @@
-package pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto;
+package pe.nom.charlygastelo.app.customerservice.infrastructure.adapter.in.rest.dto.response;
 
-
-public record CustomerCreateRequest(
+public record CustomerResponse(
+        String id,
         String customerType,
         String documentType,
         String documentNumber,
+        String profileType,
         String name,
         String lastName,
         String email,

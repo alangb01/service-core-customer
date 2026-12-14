@@ -14,8 +14,8 @@ public record Customer(
 ) {
     public Customer updateWith(Customer newData) {
         return new Customer(
-                this.id,                    // se mantiene
-                newData.customerType,       // se actualiza
+                this.id,
+                newData.customerType,
                 newData.documentType,
                 newData.documentNumber,
                 newData.profileType,
@@ -23,7 +23,7 @@ public record Customer(
                 newData.lastName,
                 newData.email,
                 newData.phone,
-                newData.active              // se mantiene
+                newData.active
         );
 
     }
